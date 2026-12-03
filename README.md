@@ -1,78 +1,55 @@
-# 🏠 House Price Prediction using Machine Learning
+# Housing Price Predictor
 
-## 📌 Project Overview
+A beginner-friendly machine learning project that predicts house prices
+using a **Random Forest** model and the California Housing dataset from scikit-learn.
 
-This project uses **Machine Learning with Python and Scikit-learn** to predict house prices based on different property features such as area, number of bedrooms, and bathrooms.
+## Project structure
 
-The project uses **Linear Regression**, a supervised machine learning algorithm, to train a model and predict house prices.
+| File | What it does |
+|------|--------------|
+| `explore.py` | Looks at the data: shape, first rows, statistics, missing values |
+| `train.py` | Trains the model, prints the error, saves `model.joblib` |
+| `main.py` | Loads the saved model and predicts the price of one house |
+| `pyproject.toml` | Project settings and required libraries |
 
-## 🎯 Objectives
+## Setup
 
-- Understand the basics of Machine Learning.
-- Perform data handling using Pandas.
-- Train a Linear Regression model.
-- Predict house prices using property features.
-- Evaluate model performance using MAE and R² Score.
-
-## 🛠️ Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-
-## 📂 Project Structure
-
-```text
-House-Price-Prediction/
-│
-├── dataset/
-│   └── house_data.csv
-│
-├── house_price_prediction.py
-├── requirements.txt
-└── README.md
+```bash
+pip install scikit-learn pandas joblib
 ```
 
-## 📊 Dataset Description
+Or with [uv](https://docs.astral.sh/uv/):
 
-The dataset contains the following features:
+```bash
+uv sync
+```
 
-| Feature | Description |
-|---|---|
-| Area | House area in square feet |
-| Bedrooms | Number of bedrooms |
-| Bathrooms | Number of bathrooms |
-| Price | House price in lakhs (target variable) |
+## How to run
 
-**Note:** This project currently uses a small sample dataset for demonstration purposes.
+```bash
+python explore.py   # 1. understand the data
+python train.py     # 2. train and save the model
+python main.py      # 3. predict a price
+```
 
-## ⚙️ Machine Learning Workflow
+## How it works
 
-1. Import required libraries.
-2. Load and prepare the dataset.
-3. Separate input features (X) and target variable (y).
-4. Split the dataset into training and testing sets.
-5. Train the Linear Regression model.
-6. Predict house prices.
-7. Evaluate model performance.
+1. **Load** the data (20,640 houses, 8 features each).
+2. **Split** it: 80% for training, 20% for testing.
+3. **Train** a Random Forest of 100 decision trees.
+4. **Test** on the hidden 20% and measure the error.
+5. **Save** the model so it can be reused without retraining.
 
-## 🤖 Algorithm Used
+## Features used
 
-**Linear Regression**
+`MedInc`, `HouseAge`, `AveRooms`, `AveBedrms`, `Population`, `AveOccup`, `Latitude`, `Longitude`
 
-Linear Regression is a supervised machine learning algorithm used to predict continuous numerical values.
+## Metrics
 
-In this project, it learns the relationship between house features and their prices.
+- **MAE**: the average mistake in dollars (lower is better).
+- **R2**: how much of the price pattern the model explains (closer to 1 is better).
 
-## 📈 Model Evaluation
+## Note
 
-The model is evaluated using:
-
-- **MAE (Mean Absolute Error):** Measures the average prediction error.
-- **R² Score:** Measures how well the model explains variations in house prices.
-
-## 🚀 Installation and Setup
-
-### 1. Clone the
+Prices in this dataset are in units of $100,000, and the data comes from 1990 California,
+so the predicted values are not current market prices.
