@@ -29,3 +29,7 @@ r2=r2_score(y_test,y_pred)
 
 print(f"average error ${mae *100000:,.0f}")#,.0f fromating measn not decmila places  dont change commet but do correction
 print(f"R2 score: {r2:.3f}")
+
+
+joblib.dump(model,"house_model.joblib")
+joblib.dump(list(x.columns),"house_feature.joblib")
