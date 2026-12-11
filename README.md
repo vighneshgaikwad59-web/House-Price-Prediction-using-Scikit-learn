@@ -109,6 +109,3 @@ MSc Bioinformatics Student | Aspiring Data Analyst & Machine Learning Enthusiast
 
 - GitHub: [@vighneshgaikwad59-web](https://github.com/vighneshgaikwad59-web)
 
----
-
-⭐ If you find this project interesting, feel free to explore the repository!
