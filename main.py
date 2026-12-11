@@ -49,7 +49,7 @@ def health():
 def predict(house: HouseFeatures):
     try:
         input_data = pd.DataFrame([house.model_dump()])
-        input_data = input_data[list(feature)]      # same column order as training
+        input_data = input_data[list(feature)]      
 
         predicted = float(model.predict(input_data)[0])   # example: 4.52
         price_usd = predicted * 100000                    # example: 452,000
